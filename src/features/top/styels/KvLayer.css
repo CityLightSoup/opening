@@ -1,0 +1,65 @@
+.kv-content {
+  display: grid;
+  /* 文字数無視、完全強制均等3分割の魔法 */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  background: linear-gradient(
+    180deg,
+    #1a2a3a 0%,
+    #3a4a5a 100%
+  ); /* 高級感あるダークグラデ */
+  padding: 20px;
+  transition: opacity 0.6s ease;
+}
+
+.kv-content.inactive {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 各カラム共通のセンター寄せ筋肉 */
+.kv-left,
+.kv-section,
+.kv-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  overflow: hidden;
+}
+
+.kv-left,
+.kv-right {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 16px;
+}
+
+.kv-main-title {
+  color: #ffffff;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.col-label {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.back-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: background 0.2s;
+}
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+}

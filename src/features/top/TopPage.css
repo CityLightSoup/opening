@@ -1,0 +1,117 @@
+/* --- タイムラインバー --- */
+.timeline-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #8a2be2, #ff3e00);
+  width: 0%;
+  z-index: 10;
+}
+.timeline-bar.running {
+  animation: progressLinear 6s linear forwards;
+}
+.timeline-bar.reset {
+  width: 0%;
+  animation: none;
+}
+
+@keyframes progressLinear {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+/* --- 雲の環境レイヤー --- */
+.cloud-env {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2; /* 💡 文字（z-index: 3）の後ろ、KVの前 */
+  pointer-events: none; /* 💡 マウスを100%透過 */
+}
+
+/* 💡 親ラッパー：通常時 ＆ 捌けるアニメーションの余韻設定 */
+.cloud-wrapper {
+  position: absolute;
+  will-change: transform, opacity;
+  transition:
+    transform 1.4s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 1s ease-in;
+}
+
+/* 💡 Enterクリック（.inactive）時、親を外側へ弾き飛ばす */
+.fv-content.inactive .cloud-wrapper {
+  transform: translate3d(var(--escape-x), 0, 0) scale(0.8) rotate(5deg);
+  opacity: 0;
+}
+
+/* 💡 子画像：普段のふわふわ浮遊（親が吹っ飛んでも揺れ続ける） */
+.cloud-item {
+  display: block;
+  height: auto;
+  animation: dynamicFloat infinite alternate ease-in-out;
+}
+
+@keyframes dynamicFloat {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(20px, -15px, 0);
+  }
+  100% {
+    transform: translate3d(-15px, -30px, 0);
+  }
+}
+
+/* --- KV（キービジュアル）ピュア版スタイル --- */
+.kv-container-pure {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.kv-placeholder-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, #1a0b2e 0%, #0d0d0d 100%);
+}
+.kv-overlay-ui {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  pointer-events: none;
+}
+.kv-overlay-ui.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+.kv-title {
+  color: #8a2be2;
+  font-size: 2rem;
+  letter-spacing: 0.2em;
+  margin-bottom: 20px;
+}
+.back-to-fv-btn {
+  background: transparent;
+  border: 1px solid #8a2be2;
+  color: #ffffff;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.back-to-fv-btn:hover {
+  background: #8a2be2;
+  box-shadow: 0 0 20px rgba(138, 43, 226, 0.6);
+}

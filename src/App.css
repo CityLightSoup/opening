@@ -1,0 +1,80 @@
+.top-page-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: #0d0d0d;
+  overflow: hidden;
+}
+
+.layer-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.fv-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  color: #ffffff;
+  transition:
+    opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1),
+    transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.fv-content.inactive {
+  opacity: 0;
+  transform: scale(1.05);
+  pointer-events: none;
+}
+
+.kv-content.inactive {
+  opacity: 0;
+  transform: scale(1.05);
+  pointer-events: none;
+}
+
+/* 文字レイヤーを一番手前に引っ張り上げる */
+.fv-layer-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3; /* 💡 雲（z-index: 2）より手前 */
+  padding: 60px;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.fv-top-text {
+  font-size: 0.9rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 20px;
+}
+
+.move-btn {
+  position: absolute;
+  bottom: 40px;
+  right: 40px;
+  z-index: 10;
+  background: transparent;
+  border: 1px solid #fff;
+  color: #fff;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.kv-content {
+  width: 100%;
+  height: 100%;
+  color: #ffffff;
+}
